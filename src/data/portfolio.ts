@@ -292,7 +292,7 @@ export const CERTIFICATIONS = [
     issued: 'October 30, 2024',
     expires: 'October 30, 2027',
     verifyUrl: 'https://aws.amazon.com/verification',
-    image: '/certificates/aws-solutions-architect.svg',
+    image: '/certificates/aws-solutions-architect.png',
     skills: ['AWS', 'High Availability', 'Cost Optimization', 'Security'],
   },
   {
@@ -302,7 +302,7 @@ export const CERTIFICATIONS = [
     issued: 'September 28, 2023',
     expires: 'September 29, 2024',
     verifyUrl: '#',
-    image: '/certificates/azure-administrator.svg',
+    image: '/certificates/azure-administrator.png',
     skills: ['Azure', 'Compute', 'Networking', 'Security'],
   },
   {
@@ -312,7 +312,7 @@ export const CERTIFICATIONS = [
     issued: 'September 28, 2023',
     expires: 'September 29, 2024',
     verifyUrl: '#',
-    image: '/certificates/azure-devops-engineer.svg',
+    image: '/certificates/azure-devops-engineer.png',
     skills: ['Azure DevOps', 'CI/CD', 'Release Strategy', 'IaC'],
   },
   {
@@ -322,7 +322,7 @@ export const CERTIFICATIONS = [
     issued: 'June 22, 2024',
     expires: 'June 22, 2026',
     verifyUrl: '#',
-    image: '/certificates/google-cloud-architect.svg',
+    image: '/certificates/google-cloud-architect.png',
     skills: ['GCP', 'Cloud Architecture', 'Reliability', 'Security'],
   },
   {
@@ -332,7 +332,7 @@ export const CERTIFICATIONS = [
     issued: 'September 19, 2024',
     expires: 'September 19, 2027',
     verifyUrl: 'https://www.credly.com/go/FMZJb2JJ',
-    image: '/certificates/github-foundations.svg',
+    image: '/certificates/github-foundations.png',
     skills: ['GitHub', 'Repositories', 'Actions', 'Collaboration'],
   },
   {
@@ -342,7 +342,7 @@ export const CERTIFICATIONS = [
     issued: 'August 05, 2024',
     expires: 'No expiration',
     verifyUrl: '#',
-    image: '/certificates/devsecops-foundations.svg',
+    image: '/certificates/devsecops-foundations.png',
     skills: ['DevOps', 'DevSecOps', 'Security', 'Risk Reduction'],
   },
 ];
