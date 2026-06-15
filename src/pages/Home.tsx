@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Award, Briefcase, CheckCircle, Cloud, Download, ExternalLink, Github, Code2, Server, X } from 'lucide-react';
+import { Award, Briefcase, BriefcaseBusiness, CheckCircle, Cloud, Download, ExternalLink, Github, Code2, Server, Star, X } from 'lucide-react';
 import { Grid3DBackground } from '../components/Grid3D';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { Typewriter } from '../components/Typewriter';
-import { CERTIFICATIONS, CLOUD_CAPABILITIES, CONTACT, EXPERIENCE, HERO_CONTENT, SKILLS, PROJECTS } from '../data/portfolio';
+import { CERTIFICATIONS, CLOUD_CAPABILITIES, CONTACT, EXPERIENCE, FIVERR_PROFILE, HERO_CONTENT, SKILLS, PROJECTS } from '../data/portfolio';
 
 export const Home = () => {
   const [activePanel, setActivePanel] = useState<'experience' | 'cloud' | 'highlights' | 'certifications' | null>(null);
@@ -80,13 +80,6 @@ export const Home = () => {
                 <Code2 className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
                 View Projects
               </Link>
-              <Link
-                to="/contact"
-                className="group inline-flex items-center px-8 py-4 border-2 border-neutral-600 bg-neutral-800 text-neutral-200 hover:border-primary-500 hover:text-primary-500 transition-all duration-200 font-semibold tracking-wide rounded-lg"
-              >
-                <ExternalLink className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                Contact Me
-              </Link>
               <a
                 href="/hamza_resume.pdf"
                 target="_blank"
@@ -139,6 +132,84 @@ export const Home = () => {
         </div>
       </section>
 
+      {/* Fiverr Proof Section */}
+      <section className="py-24 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="grid gap-8 lg:grid-cols-12 items-stretch"
+          >
+            <div className="lg:col-span-5 bg-bg-elevated border border-primary-500/30 rounded-xl p-8 shadow-glow">
+              <div className="font-mono text-accent-500 text-sm mb-3">$ open marketplace-proof</div>
+              <h2 className="font-mono text-3xl md:text-4xl font-bold text-primary-500 mb-4">
+                Fiverr Client Work
+              </h2>
+              <p className="text-neutral-300 leading-relaxed mb-6">
+                Real marketplace delivery across Terraform, Kubernetes, Docker, Nginx, VPS, cPanel, Azure, AWS, and Google Cloud infrastructure work.
+              </p>
+              <div className="grid grid-cols-3 gap-3 mb-6">
+                <div className="rounded-lg border border-neutral-700 bg-bg-surface p-4">
+                  <div className="flex items-center gap-1 font-mono text-xl text-primary-500">
+                    <Star size={16} className="fill-current" />
+                    {FIVERR_PROFILE.rating}
+                  </div>
+                  <div className="text-xs text-neutral-500">{FIVERR_PROFILE.reviews} reviews</div>
+                </div>
+                <div className="rounded-lg border border-neutral-700 bg-bg-surface p-4">
+                  <div className="font-mono text-xl text-primary-500">{FIVERR_PROFILE.completedOrders}</div>
+                  <div className="text-xs text-neutral-500">orders completed</div>
+                </div>
+                <div className="rounded-lg border border-neutral-700 bg-bg-surface p-4">
+                  <div className="font-mono text-xl text-primary-500">{FIVERR_PROFILE.earningsToDate}</div>
+                  <div className="text-xs text-neutral-500">earned</div>
+                </div>
+              </div>
+              <a
+                href={FIVERR_PROFILE.publicGigUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center rounded-lg bg-primary-500 px-6 py-3 font-semibold text-bg-surface shadow-glow hover:bg-primary-700 transition-colors"
+              >
+                <BriefcaseBusiness className="mr-2 h-5 w-5" />
+                View Fiverr Gig
+              </a>
+            </div>
+
+            <div className="lg:col-span-7 grid md:grid-cols-2 gap-5">
+              {FIVERR_PROFILE.gigs.map((gig, index) => (
+                <motion.div
+                  key={gig}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.08, duration: 0.4 }}
+                  viewport={{ once: true }}
+                  className="bg-bg-elevated border border-neutral-700 rounded-lg p-5 hover:border-primary-500/50 transition-colors"
+                >
+                  <div className="flex gap-3">
+                    <div className="h-10 w-10 rounded-lg border border-primary-500/40 bg-bg-surface flex items-center justify-center text-primary-500 flex-shrink-0">
+                      <Server size={18} />
+                    </div>
+                    <div>
+                      <div className="text-neutral-100 font-semibold leading-snug">{gig}</div>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        {FIVERR_PROFILE.briefHighlights.slice(index, index + 3).map((highlight) => (
+                          <span key={highlight} className="text-xs px-2 py-1 rounded border border-neutral-700 bg-neutral-900 text-neutral-400">
+                            {highlight}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Certifications Section */}
       <section className="py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -169,11 +240,11 @@ export const Home = () => {
                 viewport={{ once: true }}
                 className="text-left bg-bg-elevated border border-neutral-700 rounded-lg overflow-hidden hover:border-primary-500/60 hover:shadow-glow transition-all duration-300 group"
               >
-                <div className="h-64 bg-black overflow-hidden flex items-center justify-center p-3">
+                <div className="aspect-video bg-black overflow-hidden">
                   <img
                     src={certificate.image}
                     alt={certificate.title}
-                    className="max-w-full max-h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
+                    className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
                 <div className="p-5">
@@ -447,8 +518,8 @@ export const Home = () => {
                       onClick={() => setActiveCertificate(certificate)}
                       className="text-left bg-bg-surface border border-neutral-700 rounded-lg overflow-hidden hover:border-primary-500/60 transition-colors"
                     >
-                      <div className="h-52 bg-black p-3 flex items-center justify-center">
-                        <img src={certificate.image} alt={certificate.title} className="max-w-full max-h-full object-contain" />
+                      <div className="aspect-video bg-black overflow-hidden">
+                        <img src={certificate.image} alt={certificate.title} className="w-full h-full object-cover object-center" />
                       </div>
                       <div className="p-4">
                         <div className="text-accent-500 text-xs font-mono mb-1">{certificate.provider}</div>
