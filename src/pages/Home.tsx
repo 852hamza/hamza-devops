@@ -169,11 +169,11 @@ export const Home = () => {
                 viewport={{ once: true }}
                 className="text-left bg-bg-elevated border border-neutral-700 rounded-lg overflow-hidden hover:border-primary-500/60 hover:shadow-glow transition-all duration-300 group"
               >
-                <div className="aspect-video bg-bg-surface overflow-hidden">
+                <div className="h-64 bg-black overflow-hidden flex items-center justify-center p-3">
                   <img
                     src={certificate.image}
                     alt={certificate.title}
-                    className="w-full h-full object-contain bg-black/30 p-2 group-hover:scale-105 transition-transform duration-500"
+                    className="max-w-full max-h-full object-contain group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
                 <div className="p-5">
@@ -342,9 +342,9 @@ export const Home = () => {
                     <button
                       type="button"
                       onClick={() => setZoomImage({ src: activeCertificate.image, alt: activeCertificate.title, caption: activeCertificate.title })}
-                      className="w-full aspect-video bg-black/30"
+                      className="w-full h-[420px] bg-black flex items-center justify-center p-4"
                     >
-                      <img src={activeCertificate.image} alt={activeCertificate.title} className="w-full h-full object-contain p-2" />
+                      <img src={activeCertificate.image} alt={activeCertificate.title} className="max-w-full max-h-full object-contain" />
                     </button>
                   </div>
                   <div className="lg:col-span-2 space-y-4">
@@ -447,7 +447,9 @@ export const Home = () => {
                       onClick={() => setActiveCertificate(certificate)}
                       className="text-left bg-bg-surface border border-neutral-700 rounded-lg overflow-hidden hover:border-primary-500/60 transition-colors"
                     >
-                      <img src={certificate.image} alt={certificate.title} className="w-full aspect-video object-contain bg-black/30 p-2" />
+                      <div className="h-52 bg-black p-3 flex items-center justify-center">
+                        <img src={certificate.image} alt={certificate.title} className="max-w-full max-h-full object-contain" />
+                      </div>
                       <div className="p-4">
                         <div className="text-accent-500 text-xs font-mono mb-1">{certificate.provider}</div>
                         <div className="text-neutral-100 font-semibold">{certificate.title}</div>

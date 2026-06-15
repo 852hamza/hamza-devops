@@ -46,11 +46,11 @@ export const ImageLightbox = ({ src, alt, caption, onClose }: ImageLightboxProps
             </button>
           </div>
         </div>
-        <div className="max-h-[calc(92vh-64px)] overflow-auto bg-black p-3">
+        <div className="h-[calc(92vh-72px)] bg-black p-5 flex items-center justify-center">
           <img
             src={src}
             alt={alt}
-            className="mx-auto max-h-[calc(92vh-96px)] w-auto max-w-full object-contain"
+            className="max-h-full max-w-full object-contain"
           />
         </div>
       </motion.div>

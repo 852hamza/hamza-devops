@@ -431,6 +431,30 @@ export const CLOUD_CAPABILITIES = [
   },
 ];
 
+export const FIVERR_PROFILE = {
+  profileUrl: 'https://www.fiverr.com/sellers/hamzadevops1/',
+  publicGigUrl: 'https://www.fiverr.com/hamzadevops1/provide-expert-devops-solutions-for-aws-azure-and-gcp',
+  title: 'DevOps Engineer on Fiverr',
+  rating: '5.0',
+  reviews: '14',
+  completedOrders: '51',
+  earningsToDate: '$2,469.60',
+  gigs: [
+    'Set up AWS, Azure, or GCP cloud infrastructure with Terraform',
+    'Deploy and manage Kubernetes clusters on AWS EKS, Azure AKS, or GCP GKE',
+    'Dockerize and deploy apps with Docker, Nginx, and cloud hosting',
+    'Deploy Python, Node.js, and API servers using Docker and Nginx',
+  ],
+  briefHighlights: [
+    'DevOps Specialist for E-commerce Automation',
+    'Google Cloud Infrastructure Setup',
+    'GitHub and Vercel Configuration',
+    'Deploy Docker Container to Azure',
+    'Terraform Expert for Azure & GCP',
+    'Azure CI/CD Pipeline Setup',
+  ],
+};
+
 export const PROJECTS = [
   {
     title: 'Multi-Cloud Infrastructure Automation',
@@ -529,6 +553,7 @@ export const CONTACT = {
   social: {
     github: 'https://github.com/852hamza',
     linkedin: 'https://www.linkedin.com/in/mhamza-shabbir',
+    fiverr: 'https://www.fiverr.com/sellers/hamzadevops1/',
     twitter: '',
   }
 };
