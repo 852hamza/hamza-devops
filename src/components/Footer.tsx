@@ -3,6 +3,8 @@ import { BriefcaseBusiness, Github, Linkedin, Mail, MapPin, Send, Terminal, Twit
 import { Link } from 'react-router-dom';
 import { CONTACT } from '../data/portfolio';
 
+const HASHNODE_BLOG_URL = 'https://hashnode.com/@852hamza';
+
 export const Footer = () => {
   const socialLinks = [
     { name: 'LinkedIn', url: CONTACT.social.linkedin, icon: Linkedin },
@@ -16,7 +18,7 @@ export const Footer = () => {
     { label: 'Projects', to: '/projects' },
     { label: 'Skills', to: '/skills' },
     { label: 'About', to: '/about' },
-    { label: 'Blog', to: '/blog' },
+    { label: 'Blog', href: HASHNODE_BLOG_URL },
     { label: 'Case Studies', to: '/case-studies' },
   ];
 
@@ -75,11 +77,27 @@ export const Footer = () => {
 
           <div className="grid gap-10 sm:grid-cols-[1fr_1fr] lg:justify-self-end lg:min-w-[440px]">
             <nav className="flex flex-col gap-4 text-sm font-semibold text-neutral-400 lg:items-start">
-              {footerLinks.map((link) => (
-                <Link key={link.label} to={link.to} className="hover:text-primary-500 transition-colors">
-                  {link.label}
-                </Link>
-              ))}
+              {footerLinks.map((link) => {
+                if ('href' in link) {
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-primary-500 transition-colors"
+                    >
+                      {link.label}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link key={link.label} to={link.to} className="hover:text-primary-500 transition-colors">
+                    {link.label}
+                  </Link>
+                );
+              })}
             </nav>
 
             <div className="flex flex-col gap-5 sm:items-end">

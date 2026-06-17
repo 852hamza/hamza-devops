@@ -1,12 +1,21 @@
-import React from 'react';
-import { AnimatedBackground } from '../components/visual/VisualComponents';
-import EnhancedBlog from '../components/blog/EnhancedBlog';
+import { useEffect } from 'react';
 
-const Blog: React.FC = () => {
+const HASHNODE_BLOG_URL = 'https://hashnode.com/@852hamza';
+
+const Blog = () => {
+  useEffect(() => {
+    window.location.replace(HASHNODE_BLOG_URL);
+  }, []);
+
   return (
-    <AnimatedBackground>
-      <EnhancedBlog />
-    </AnimatedBackground>
+    <section className="flex min-h-[60vh] items-center justify-center px-4">
+      <a
+        href={HASHNODE_BLOG_URL}
+        className="font-mono text-primary-500 transition-colors hover:text-primary-400"
+      >
+        Opening Hashnode blog...
+      </a>
+    </section>
   );
 };
 
