@@ -69,129 +69,129 @@ interface CaseStudy {
 }
 
 const caseStudies: CaseStudy[] = [
-  {
-    id: 1,
-    title: "Multi-Cloud Infrastructure Automation",
-    subtitle: "Terraform, Jenkins, Azure DevOps and secure cloud delivery",
-    category: "DevOps",
-    featured: true,
-    timeline: {
-      start: "Mar 2024",
-      end: "Present",
-      duration: "Ongoing"
-    },
-    challenge: "Cloud environments across AWS, Azure, and GCP needed repeatable infrastructure provisioning, safer releases, and less manual operational work.",
-    solution: [
-      "Created reusable Terraform patterns for cloud resources and environment configuration",
-      "Connected infrastructure workflows to Jenkins and Azure DevOps pipelines",
-      "Added reviewable plan/apply stages to make infrastructure changes predictable",
-      "Integrated monitoring with CloudWatch and Azure Monitor for operational visibility",
-      "Hardened access using IAM, KMS, SSL/TLS, security groups, and firewall controls"
-    ],
-    impact: [
-      "Improved deployment speed by 40%",
-      "Reduced manual infrastructure changes",
-      "Improved consistency across AWS, Azure, and GCP environments",
-      "Made cloud changes easier to audit and troubleshoot",
-      "Created a stronger base for cost optimization and security reviews"
-    ],
-    technologies: ["AWS", "Azure", "GCP", "Terraform", "Jenkins", "Azure DevOps", "CloudWatch", "Azure Monitor"],
-    impactMetrics: {
-      deploymentTime: { before: "Manual", after: "Pipeline", improvement: "40%" },
-      performance: { improvement: "40%" },
-      availability: { uptime: "Production-focused", improvement: "Improved" }
-    },
-    architecture: {
-      components: ["Terraform Modules", "Jenkins", "Azure DevOps", "AWS", "Azure", "GCP", "Monitoring"],
-      pattern: "Multi-cloud Infrastructure as Code"
-    },
-    screenshots: [
-      "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
-    ]
-  },
-  {
-    id: 2,
-    title: "Kubernetes Microservices Platform",
-    subtitle: "AKS, GKE, EKS, ECS and container release operations",
-    category: "DevOps",
-    featured: false,
-    timeline: {
-      start: "Jan 2023",
-      end: "Present",
-      duration: "Cross-role"
-    },
-    challenge: "Microservices needed reliable container builds, registry management, Kubernetes deployment, health checks, and repeatable release behavior across multiple cloud platforms.",
-    solution: [
-      "Built Docker image workflows and pushed artifacts to cloud container registries",
-      "Deployed workloads across AKS, GKE, EKS, and ECS depending on the platform",
-      "Configured manifests, rollout behavior, probes, and deployment verification",
-      "Connected deployment steps to Azure DevOps, GitHub Actions, and other CI/CD tools",
-      "Troubleshot cloud networking and container runtime issues for production workloads"
-    ],
-    impact: [
-      "Reduced deployment time by 30% on GKE-focused release workflows",
-      "Improved microservices scalability and reliability",
-      "Created clearer rollback and rollout visibility",
-      "Improved cloud networking troubleshooting for Docker workloads",
-      "Standardized container delivery across multiple platforms"
-    ],
-    technologies: ["Docker", "Kubernetes", "AKS", "GKE", "EKS", "ECS", "Azure Container Registry", "GitHub Actions"],
-    impactMetrics: {
-      deploymentTime: { before: "Manual release", after: "Pipeline release", improvement: "30%" },
-      scalability: { capacity: "Multi-cloud", improvement: "Improved" },
-      availability: { uptime: "Production-focused", improvement: "Improved" }
-    },
-    architecture: {
-      components: ["Docker Images", "Container Registry", "Kubernetes Cluster", "Ingress/Load Balancer", "CI/CD Pipeline", "Monitoring"],
-      pattern: "Containerized Microservices"
-    },
-    screenshots: [
-      "https://images.unsplash.com/photo-1667372335937-d03be6fb699e?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&w=1200&q=80"
-    ]
-  },
-  {
-    id: 3,
-    title: "VPS, cPanel and Cloud Security Operations",
-    subtitle: "Hosting, SSL, DNS, monitoring, hardening and troubleshooting",
-    category: "Cloud Infrastructure",
-    featured: true,
-    timeline: {
-      start: "Jul 2022",
-      end: "Present",
-      duration: "Operational"
-    },
-    challenge: "Client-facing hosting and cloud workloads need reliable DNS, SSL, VPS configuration, access control, monitoring, and fast troubleshooting without overcomplicating the environment.",
-    solution: [
-      "Configured VPS, cPanel, DNS, SSL/TLS, Nginx and Linux server basics",
-      "Configured AWS EC2, VPC, CloudWatch and security groups for secure workloads",
-      "Used CloudWatch, Azure Monitor, Prometheus and ELK Stack for visibility",
-      "Improved access posture with IAM, KMS, firewall rules and SSL/TLS certificates",
-      "Documented troubleshooting steps for Docker, networking and hosting issues"
-    ],
-    impact: [
-      "Reduced release time by 20% in early CI/CD workflows",
-      "Improved security and monitoring for AWS infrastructure",
-      "Improved hosting reliability for VPS and cPanel environments",
-      "Created clearer operational handover for client systems",
-      "Improved incident response through monitoring and alerting"
-    ],
-    technologies: ["cPanel", "VPS", "DigitalOcean", "Nginx", "SSL/TLS", "CloudWatch", "Azure Monitor", "ELK Stack"],
-    impactMetrics: {
-      deploymentTime: { before: "Manual release", after: "Automated", improvement: "20%" },
-      performance: { improvement: "Improved" },
-      availability: { uptime: "Client-ready", improvement: "Improved" }
-    },
-    architecture: {
-      components: ["VPS", "cPanel", "DNS", "SSL", "Nginx", "Firewall", "Monitoring", "Backups"],
-      pattern: "Secure Hosting Operations"
-    },
-    screenshots: [
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
-      "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
-    ]
-  }
+  // {
+  //   id: 1,
+  //   title: "Multi-Cloud Infrastructure Automation",
+  //   subtitle: "Terraform, Jenkins, Azure DevOps and secure cloud delivery",
+  //   category: "DevOps",
+  //   featured: true,
+  //   timeline: {
+  //     start: "Mar 2024",
+  //     end: "Present",
+  //     duration: "Ongoing"
+  //   },
+  //   challenge: "Cloud environments across AWS, Azure, and GCP needed repeatable infrastructure provisioning, safer releases, and less manual operational work.",
+  //   solution: [
+  //     "Created reusable Terraform patterns for cloud resources and environment configuration",
+  //     "Connected infrastructure workflows to Jenkins and Azure DevOps pipelines",
+  //     "Added reviewable plan/apply stages to make infrastructure changes predictable",
+  //     "Integrated monitoring with CloudWatch and Azure Monitor for operational visibility",
+  //     "Hardened access using IAM, KMS, SSL/TLS, security groups, and firewall controls"
+  //   ],
+  //   impact: [
+  //     "Improved deployment speed by 40%",
+  //     "Reduced manual infrastructure changes",
+  //     "Improved consistency across AWS, Azure, and GCP environments",
+  //     "Made cloud changes easier to audit and troubleshoot",
+  //     "Created a stronger base for cost optimization and security reviews"
+  //   ],
+  //   technologies: ["AWS", "Azure", "GCP", "Terraform", "Jenkins", "Azure DevOps", "CloudWatch", "Azure Monitor"],
+  //   impactMetrics: {
+  //     deploymentTime: { before: "Manual", after: "Pipeline", improvement: "40%" },
+  //     performance: { improvement: "40%" },
+  //     availability: { uptime: "Production-focused", improvement: "Improved" }
+  //   },
+  //   architecture: {
+  //     components: ["Terraform Modules", "Jenkins", "Azure DevOps", "AWS", "Azure", "GCP", "Monitoring"],
+  //     pattern: "Multi-cloud Infrastructure as Code"
+  //   },
+  //   screenshots: [
+  //     "https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=1200&q=80",
+  //     "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+  //   ]
+  // },
+  // {
+  //   id: 2,
+  //   title: "Kubernetes Microservices Platform",
+  //   subtitle: "AKS, GKE, EKS, ECS and container release operations",
+  //   category: "DevOps",
+  //   featured: false,
+  //   timeline: {
+  //     start: "Jan 2023",
+  //     end: "Present",
+  //     duration: "Cross-role"
+  //   },
+  //   challenge: "Microservices needed reliable container builds, registry management, Kubernetes deployment, health checks, and repeatable release behavior across multiple cloud platforms.",
+  //   solution: [
+  //     "Built Docker image workflows and pushed artifacts to cloud container registries",
+  //     "Deployed workloads across AKS, GKE, EKS, and ECS depending on the platform",
+  //     "Configured manifests, rollout behavior, probes, and deployment verification",
+  //     "Connected deployment steps to Azure DevOps, GitHub Actions, and other CI/CD tools",
+  //     "Troubleshot cloud networking and container runtime issues for production workloads"
+  //   ],
+  //   impact: [
+  //     "Reduced deployment time by 30% on GKE-focused release workflows",
+  //     "Improved microservices scalability and reliability",
+  //     "Created clearer rollback and rollout visibility",
+  //     "Improved cloud networking troubleshooting for Docker workloads",
+  //     "Standardized container delivery across multiple platforms"
+  //   ],
+  //   technologies: ["Docker", "Kubernetes", "AKS", "GKE", "EKS", "ECS", "Azure Container Registry", "GitHub Actions"],
+  //   impactMetrics: {
+  //     deploymentTime: { before: "Manual release", after: "Pipeline release", improvement: "30%" },
+  //     scalability: { capacity: "Multi-cloud", improvement: "Improved" },
+  //     availability: { uptime: "Production-focused", improvement: "Improved" }
+  //   },
+  //   architecture: {
+  //     components: ["Docker Images", "Container Registry", "Kubernetes Cluster", "Ingress/Load Balancer", "CI/CD Pipeline", "Monitoring"],
+  //     pattern: "Containerized Microservices"
+  //   },
+  //   screenshots: [
+  //     "https://images.unsplash.com/photo-1667372335937-d03be6fb699e?auto=format&fit=crop&w=1200&q=80",
+  //     "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&w=1200&q=80"
+  //   ]
+  // },
+  // {
+  //   id: 3,
+  //   title: "VPS, cPanel and Cloud Security Operations",
+  //   subtitle: "Hosting, SSL, DNS, monitoring, hardening and troubleshooting",
+  //   category: "Cloud Infrastructure",
+  //   featured: true,
+  //   timeline: {
+  //     start: "Jul 2022",
+  //     end: "Present",
+  //     duration: "Operational"
+  //   },
+  //   challenge: "Client-facing hosting and cloud workloads need reliable DNS, SSL, VPS configuration, access control, monitoring, and fast troubleshooting without overcomplicating the environment.",
+  //   solution: [
+  //     "Configured VPS, cPanel, DNS, SSL/TLS, Nginx and Linux server basics",
+  //     "Configured AWS EC2, VPC, CloudWatch and security groups for secure workloads",
+  //     "Used CloudWatch, Azure Monitor, Prometheus and ELK Stack for visibility",
+  //     "Improved access posture with IAM, KMS, firewall rules and SSL/TLS certificates",
+  //     "Documented troubleshooting steps for Docker, networking and hosting issues"
+  //   ],
+  //   impact: [
+  //     "Reduced release time by 20% in early CI/CD workflows",
+  //     "Improved security and monitoring for AWS infrastructure",
+  //     "Improved hosting reliability for VPS and cPanel environments",
+  //     "Created clearer operational handover for client systems",
+  //     "Improved incident response through monitoring and alerting"
+  //   ],
+  //   technologies: ["cPanel", "VPS", "DigitalOcean", "Nginx", "SSL/TLS", "CloudWatch", "Azure Monitor", "ELK Stack"],
+  //   impactMetrics: {
+  //     deploymentTime: { before: "Manual release", after: "Automated", improvement: "20%" },
+  //     performance: { improvement: "Improved" },
+  //     availability: { uptime: "Client-ready", improvement: "Improved" }
+  //   },
+  //   architecture: {
+  //     components: ["VPS", "cPanel", "DNS", "SSL", "Nginx", "Firewall", "Monitoring", "Backups"],
+  //     pattern: "Secure Hosting Operations"
+  //   },
+  //   screenshots: [
+  //     "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+  //     "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80"
+  //   ]
+  // }
 ];
 
 const EnhancedCaseStudies: React.FC = () => {

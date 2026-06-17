@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Menu, X, ChevronRight, BookOpen, FileText } from 'lucide-react';
 
+const HASHNODE_BLOG_URL = 'https://hashnode.com/@852hamza';
+
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
@@ -12,12 +14,12 @@ export const Navbar = () => {
     { path: '/about', label: 'About' },
     { path: '/skills', label: 'Skills' },
     { path: '/projects', label: 'Projects' },
-    { path: '/blog', label: 'Blog', icon: BookOpen },
+    { href: HASHNODE_BLOG_URL, label: 'Blog', icon: BookOpen },
     { path: '/case-studies', label: 'Case Studies', icon: FileText },
     { path: '/contact', label: 'Contact' },
   ];
 
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (item: (typeof navItems)[number]) => 'path' in item && location.pathname === item.path;
 
   return (
     <>
@@ -37,18 +39,16 @@ export const Navbar = () => {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
               {navItems.map((item) => {
-                const IconComponent = item.icon;
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    className="relative px-3 py-2 text-sm font-medium transition-all duration-200 group flex items-center gap-2"
-                  >
+                const IconComponent = 'icon' in item ? item.icon : undefined;
+                const active = isActive(item);
+                const className = 'relative px-3 py-2 text-sm font-medium transition-all duration-200 group flex items-center gap-2';
+                const content = (
+                  <>
                     {IconComponent && (
                       <IconComponent 
                         size={16} 
                         className={`${
-                          isActive(item.path)
+                          active
                             ? 'text-primary-500'
                             : 'text-neutral-200 group-hover:text-primary-500'
                         }`}
@@ -56,14 +56,14 @@ export const Navbar = () => {
                     )}
                     <span
                       className={`font-mono ${
-                        isActive(item.path)
+                        active
                           ? 'text-primary-500'
                           : 'text-neutral-200 group-hover:text-primary-500'
                       }`}
                     >
                       {item.label}
                     </span>
-                    {isActive(item.path) && (
+                    {active && (
                       <motion.div
                         layoutId="navbar-indicator"
                         className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-500 shadow-glow"
@@ -71,6 +71,30 @@ export const Navbar = () => {
                         transition={{ duration: 0.2 }}
                       />
                     )}
+                  </>
+                );
+
+                if ('href' in item) {
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={className}
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.path}
+                    className={className}
+                  >
+                    {content}
                   </Link>
                 );
               })}
@@ -100,35 +124,54 @@ export const Navbar = () => {
           >
             <div className="px-4 py-2 space-y-1">
               {navItems.map((item) => {
-                const IconComponent = item.icon;
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setIsOpen(false)}
-                    className={`flex items-center justify-between px-3 py-3 rounded-md text-base font-medium transition-all duration-200 ${
-                      isActive(item.path)
-                        ? 'text-primary-500 bg-bg-surface border-l-2 border-primary-500'
-                        : 'text-neutral-200 hover:text-primary-500 hover:bg-bg-surface'
-                    }`}
-                  >
+                const IconComponent = 'icon' in item ? item.icon : undefined;
+                const active = isActive(item);
+                const className = `flex items-center justify-between px-3 py-3 rounded-md text-base font-medium transition-all duration-200 ${
+                  active
+                    ? 'text-primary-500 bg-bg-surface border-l-2 border-primary-500'
+                    : 'text-neutral-200 hover:text-primary-500 hover:bg-bg-surface'
+                }`;
+                const content = (
+                  <>
                     <div className="flex items-center gap-3">
                       {IconComponent && (
                         <IconComponent 
                           size={16} 
-                          className={`${
-                            isActive(item.path) ? 'text-primary-500' : ''
-                          }`}
+                          className={`${active ? 'text-primary-500' : ''}`}
                         />
                       )}
                       <span className="font-mono">$ {item.label.toLowerCase()}</span>
                     </div>
                     <ChevronRight
                       size={16}
-                      className={`transition-transform ${
-                        isActive(item.path) ? 'text-primary-500' : ''
-                      }`}
+                      className={`transition-transform ${active ? 'text-primary-500' : ''}`}
                     />
+                  </>
+                );
+
+                if ('href' in item) {
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setIsOpen(false)}
+                      className={className}
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={item.label}
+                    to={item.path}
+                    onClick={() => setIsOpen(false)}
+                    className={className}
+                  >
+                    {content}
                   </Link>
                 );
               })}
