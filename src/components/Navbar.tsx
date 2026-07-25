@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Menu, X, ChevronRight, BookOpen, FileText } from 'lucide-react';
+import { Menu, X, ChevronRight, BookOpen } from 'lucide-react';
 
 const HASHNODE_BLOG_URL = 'https://hashnode.com/@852hamza';
 
@@ -13,13 +13,17 @@ export const Navbar = () => {
     { path: '/', label: 'Home' },
     { path: '/about', label: 'About' },
     { path: '/skills', label: 'Skills' },
+    { path: '/devops-consulting', label: 'Consulting' },
     { path: '/projects', label: 'Projects' },
     { href: HASHNODE_BLOG_URL, label: 'Blog', icon: BookOpen },
-    { path: '/case-studies', label: 'Case Studies', icon: FileText },
     { path: '/contact', label: 'Contact' },
   ];
 
-  const isActive = (item: (typeof navItems)[number]) => 'path' in item && location.pathname === item.path;
+  const isActive = (item: (typeof navItems)[number]) =>
+    'path' in item &&
+    (item.path === '/'
+      ? location.pathname === '/'
+      : location.pathname === item.path || location.pathname.startsWith(`${item.path}/`));
 
   return (
     <>
@@ -37,7 +41,7 @@ export const Navbar = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden items-center gap-3 md:flex lg:gap-7">
               {navItems.map((item) => {
                 const IconComponent = 'icon' in item ? item.icon : undefined;
                 const active = isActive(item);
@@ -106,6 +110,8 @@ export const Navbar = () => {
                 onClick={() => setIsOpen(!isOpen)}
                 className="p-2 rounded-md text-neutral-200 hover:text-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500 transition-colors"
                 aria-label="Toggle menu"
+                aria-expanded={isOpen}
+                aria-controls="mobile-navigation"
               >
                 {isOpen ? <X size={24} /> : <Menu size={24} />}
               </button>
@@ -116,6 +122,7 @@ export const Navbar = () => {
         {/* Mobile Navigation */}
         {isOpen && (
           <motion.div
+            id="mobile-navigation"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}

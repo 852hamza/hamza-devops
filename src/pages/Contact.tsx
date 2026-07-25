@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { TerminalHeader } from '../components/TerminalHeader';
 import { Typewriter } from '../components/Typewriter';
-import { Mail, MapPin, Phone, Send, Github, Linkedin, Twitter, ExternalLink, CheckCircle } from 'lucide-react';
+import { Mail, MapPin, Phone, Send, Github, Linkedin, Twitter, CheckCircle } from 'lucide-react';
 import { CONTACT } from '../data/portfolio';
 
 export const Contact = () => {
@@ -53,9 +53,14 @@ export const Contact = () => {
     setIsSubmitting(true);
 
     try {
+      const accessKey = import.meta.env.VITE_WEB3FORMS_KEY;
+      if (!accessKey) {
+        throw new Error('Contact form access key is not configured');
+      }
+
       // Prepare form data for Web3Forms API
       const formDataToSubmit = new FormData();
-      formDataToSubmit.append("access_key", import.meta.env.VITE_WEB3FORMS_KEY);
+      formDataToSubmit.append("access_key", accessKey);
       formDataToSubmit.append("name", formData.name);
       formDataToSubmit.append("email", formData.email);
       formDataToSubmit.append("subject", formData.subject);
@@ -84,7 +89,7 @@ export const Contact = () => {
       } else {
         throw new Error("Form submission failed");
       }
-    } catch (error) {
+    } catch {
       // Handle network or other errors
       setErrors(prev => ({ ...prev, message: "Failed to send message. Please try again." }));
     } finally {
@@ -151,8 +156,9 @@ export const Contact = () => {
     <div className="min-h-screen bg-bg-page">
       {/* Terminal Header */}
       <TerminalHeader
+        title="Contact M Hamza Shabbir"
         command="ping contact.server"
-        description="Establishing connection to communication endpoint"
+        description="Discuss DevOps consulting, cloud infrastructure, CI/CD, migrations, or production support."
       />
 
       <section className="py-24">
@@ -166,7 +172,7 @@ export const Contact = () => {
               viewport={{ once: true }}
               className="lg:col-span-7"
             >
-              <div className="bg-bg-surface border border-neutral-700 rounded-xl p-8 shadow-card">
+              <div className="rounded-lg border border-neutral-700 bg-bg-surface p-8 shadow-card">
                 <div className="mb-8">
                   <h2 className="font-mono text-2xl font-bold text-primary-500 mb-4">
                     Send Message
@@ -182,6 +188,8 @@ export const Contact = () => {
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="text-center py-12"
+                    role="status"
+                    aria-live="polite"
                   >
                     <CheckCircle size={64} className="text-primary-500 mx-auto mb-4" />
                     <h3 className="font-mono text-xl font-semibold text-primary-500 mb-2">
@@ -197,77 +205,92 @@ export const Contact = () => {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Name Field */}
                     <div>
-                      <label className="block font-mono text-sm text-accent-500 mb-2">
+                      <label htmlFor="name" className="block font-mono text-sm text-accent-500 mb-2">
                         <span className="text-primary-500 mr-2">&gt;</span>
                         name
                       </label>
                       <input
+                        id="name"
                         type="text"
                         name="name"
+                        autoComplete="name"
                         value={formData.name}
                         onChange={handleChange}
+                        aria-invalid={Boolean(errors.name)}
+                        aria-describedby={errors.name ? 'name-error' : undefined}
                         className={`w-full bg-bg-elevated border ${errors.name ? 'border-red-500' : 'border-neutral-700'} rounded-md px-4 py-3 text-neutral-200 placeholder-neutral-600 font-mono focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors`}
                         placeholder="Your full name"
                       />
                       {errors.name && (
-                        <p className="text-red-500 text-sm mt-2">{errors.name}</p>
+                        <p id="name-error" role="alert" className="text-red-500 text-sm mt-2">{errors.name}</p>
                       )}
                     </div>
 
                     {/* Email Field */}
                     <div>
-                      <label className="block font-mono text-sm text-accent-500 mb-2">
+                      <label htmlFor="email" className="block font-mono text-sm text-accent-500 mb-2">
                         <span className="text-primary-500 mr-2">&gt;</span>
                         email
                       </label>
                       <input
+                        id="email"
                         type="email"
                         name="email"
+                        autoComplete="email"
                         value={formData.email}
                         onChange={handleChange}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={errors.email ? 'email-error' : undefined}
                         className={`w-full bg-bg-elevated border ${errors.email ? 'border-red-500' : 'border-neutral-700'} rounded-md px-4 py-3 text-neutral-200 placeholder-neutral-600 font-mono focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors`}
                         placeholder="your.email@example.com"
                       />
                       {errors.email && (
-                        <p className="text-red-500 text-sm mt-2">{errors.email}</p>
+                        <p id="email-error" role="alert" className="text-red-500 text-sm mt-2">{errors.email}</p>
                       )}
                     </div>
 
                     {/* Subject Field */}
                     <div>
-                      <label className="block font-mono text-sm text-accent-500 mb-2">
+                      <label htmlFor="subject" className="block font-mono text-sm text-accent-500 mb-2">
                         <span className="text-primary-500 mr-2">&gt;</span>
                         subject
                       </label>
                       <input
+                        id="subject"
                         type="text"
                         name="subject"
+                        autoComplete="off"
                         value={formData.subject}
                         onChange={handleChange}
+                        aria-invalid={Boolean(errors.subject)}
+                        aria-describedby={errors.subject ? 'subject-error' : undefined}
                         className={`w-full bg-bg-elevated border ${errors.subject ? 'border-red-500' : 'border-neutral-700'} rounded-md px-4 py-3 text-neutral-200 placeholder-neutral-600 font-mono focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors`}
                         placeholder="What's this about?"
                       />
                       {errors.subject && (
-                        <p className="text-red-500 text-sm mt-2">{errors.subject}</p>
+                        <p id="subject-error" role="alert" className="text-red-500 text-sm mt-2">{errors.subject}</p>
                       )}
                     </div>
 
                     {/* Message Field */}
                     <div>
-                      <label className="block font-mono text-sm text-accent-500 mb-2">
+                      <label htmlFor="message" className="block font-mono text-sm text-accent-500 mb-2">
                         <span className="text-primary-500 mr-2">&gt;</span>
                         message
                       </label>
                       <textarea
+                        id="message"
                         name="message"
                         value={formData.message}
                         onChange={handleChange}
                         rows={6}
+                        aria-invalid={Boolean(errors.message)}
+                        aria-describedby={errors.message ? 'message-error' : undefined}
                         className={`w-full bg-bg-elevated border ${errors.message ? 'border-red-500' : 'border-neutral-700'} rounded-md px-4 py-3 text-neutral-200 placeholder-neutral-600 font-mono focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors resize-none`}
                         placeholder="Tell me about your project or inquiry..."
                       />
                       {errors.message && (
-                        <p className="text-red-500 text-sm mt-2">{errors.message}</p>
+                        <p id="message-error" role="alert" className="text-red-500 text-sm mt-2">{errors.message}</p>
                       )}
                     </div>
 
@@ -307,7 +330,7 @@ export const Contact = () => {
               className="lg:col-span-5 space-y-8"
             >
               {/* Contact Methods */}
-              <div className="bg-bg-elevated border border-neutral-700 rounded-xl p-6">
+              <div className="rounded-lg border border-neutral-700 bg-bg-elevated p-6">
                 <h3 className="font-mono text-lg font-semibold text-primary-500 mb-6">
                   Contact Methods
                 </h3>
@@ -330,7 +353,7 @@ export const Contact = () => {
               </div>
 
               {/* Availability Status */}
-              <div className="bg-bg-elevated border border-neutral-700 rounded-xl p-6">
+              <div className="rounded-lg border border-neutral-700 bg-bg-elevated p-6">
                 <h3 className="font-mono text-lg font-semibold text-primary-500 mb-6">
                   Availability Status
                 </h3>
@@ -347,7 +370,7 @@ export const Contact = () => {
               </div>
 
               {/* Social Links */}
-              <div className="bg-bg-elevated border border-neutral-700 rounded-xl p-6">
+              <div className="rounded-lg border border-neutral-700 bg-bg-elevated p-6">
                 <h3 className="font-mono text-lg font-semibold text-primary-500 mb-6">
                   Connect With Me
                 </h3>
@@ -374,34 +397,6 @@ export const Contact = () => {
         </div>
       </section>
 
-      {/* Terminal-style footer message */}
-      <section className="py-24 bg-bg-elevated">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="bg-bg-surface border border-neutral-700 rounded-xl p-8 font-mono"
-          >
-            <div className="text-accent-500 mb-4">
-              $ echo "Thank you for visiting!"
-            </div>
-            <div className="space-y-2 text-neutral-200">
-              <p>I'm always interested in discussing new opportunities and challenging projects.</p>
-              <p className="text-primary-500">
-                Let's build something amazing together.
-              </p>
-            </div>
-            <div className="mt-6 pt-4 border-t border-neutral-700 text-sm text-neutral-400">
-              <div className="flex items-center justify-center space-x-2">
-                <ExternalLink size={16} />
-                <span>Connection established. Awaiting your message...</span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
     </div>
   );
 };

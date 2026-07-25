@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { TerminalHeader } from '../components/TerminalHeader';
 import { Typewriter } from '../components/Typewriter';
 import { Calendar, MapPin, Code, Zap } from 'lucide-react';
+import { PROJECTS } from '../data/projects';
 
 export const About = () => {
 const timeline = [
@@ -69,8 +70,9 @@ const timeline = [
     <div className="min-h-screen bg-bg-page">
       {/* Terminal Header */}
       <TerminalHeader
+        title="About M Hamza Shabbir"
         command="cat about.txt"
-        description="Displaying professional background and technical philosophy"
+        description="Cloud and DevOps engineering experience, credentials, and operating principles."
       />
 
       {/* Bio Section */}
@@ -142,7 +144,7 @@ const timeline = [
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-neutral-400">Projects</span>
-                    <span className="text-primary-500 font-mono">4 key highlights</span>
+                    <span className="text-primary-500 font-mono">{PROJECTS.length} verified repositories</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-neutral-400">Technologies</span>

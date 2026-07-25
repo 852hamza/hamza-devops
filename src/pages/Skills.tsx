@@ -80,7 +80,7 @@ export const Skills = () => {
     ],
     whoami: [
       'M Hamza Shabbir',
-      'Cloud/DevOps Engineer | Azure Certified',
+      'Cloud/DevOps Engineer | AWS, Azure and Google Cloud',
       'Focus: AWS, Azure, GCP, DigitalOcean, cPanel, VPS, Kubernetes, Terraform, CI/CD, monitoring and cloud security',
       'Location: Lahore, Pakistan',
     ],
@@ -134,7 +134,7 @@ export const Skills = () => {
           break;
         case 'projects':
           output = [
-            'Delivery Highlights:',
+            'Verified GitHub Projects:',
             ...PROJECTS.flatMap(project => [
               `  ${project.title}`,
               `    ${project.outcome}`,
@@ -145,7 +145,7 @@ export const Skills = () => {
           commands.clear();
           setIsProcessing(false);
           return;
-        case 'ls':
+        case 'ls': {
           const category = args[1];
           if (category && categories.find(c => c.id === category)) {
             const cat = categories.find(c => c.id === category)!;
@@ -160,7 +160,8 @@ export const Skills = () => {
             ];
           }
           break;
-        case 'find':
+        }
+        case 'find': {
           const query = args.slice(1).join(' ');
           if (!query) {
             output = ['Usage: find <keyword>', 'Example: find azure'];
@@ -189,7 +190,8 @@ export const Skills = () => {
             ...(!skillMatches.length && !cloudMatches.length && !certMatches.length ? ['No matches found. Try aws, azure, gcp, docker, terraform, cpanel, vps.'] : []),
           ];
           break;
-        case 'cat':
+        }
+        case 'cat': {
           const skillName = args.slice(1).join(' ');
           const skill = SKILLS_BY_CATEGORY.cloud.find(s => s.name.toLowerCase() === skillName) ||
                        SKILLS_BY_CATEGORY.containers.find(s => s.name.toLowerCase() === skillName) ||
@@ -210,6 +212,7 @@ export const Skills = () => {
             output = [`Skill "${skillName}" not found`];
           }
           break;
+        }
         default:
           output = commands.default(cmd);
       }
@@ -230,8 +233,9 @@ export const Skills = () => {
     <div className="min-h-screen bg-bg-page">
       {/* Terminal Header */}
       <TerminalHeader
+        title="Cloud & DevOps Skills"
         command="ls -la skills/"
-        description="Exploring technical expertise across cloud, development, and DevOps domains"
+        description="Practical tools for cloud infrastructure, automation, containers, delivery, monitoring, security, and databases."
       />
 
       {/* Skills Categories */}
@@ -293,6 +297,8 @@ export const Skills = () => {
                             <img
                               src={skill.icon}
                               alt={skill.name}
+                              loading="lazy"
+                              decoding="async"
                               onError={(event) => {
                                 event.currentTarget.style.display = 'none';
                               }}

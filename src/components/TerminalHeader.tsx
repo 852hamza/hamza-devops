@@ -2,11 +2,12 @@ import { motion } from 'framer-motion';
 import { Typewriter } from './Typewriter';
 
 interface TerminalHeaderProps {
+  title: string;
   command: string;
   description?: string;
 }
 
-export const TerminalHeader = ({ command, description }: TerminalHeaderProps) => {
+export const TerminalHeader = ({ title, command, description }: TerminalHeaderProps) => {
   return (
     <div className="bg-bg-elevated border-b border-neutral-700 relative overflow-hidden">
       {/* Scanline effect */}
@@ -21,20 +22,22 @@ export const TerminalHeader = ({ command, description }: TerminalHeaderProps) =>
           transition={{ duration: 0.6 }}
           className="space-y-4"
         >
-          {/* Command */}
-          <div className="font-mono text-2xl lg:text-3xl">
+          <div className="font-mono text-sm">
             <span className="text-accent-500 mr-3">$</span>
             <Typewriter text={command} delay={30} />
             <span className="terminal-cursor ml-1" />
           </div>
-          
-          {/* Description */}
+
+          <h1 className="font-mono text-3xl font-bold text-neutral-100 md:text-5xl">
+            {title}
+          </h1>
+
           {description && (
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="text-neutral-400 text-sm max-w-2xl"
+              transition={{ delay: 0.15 }}
+              className="max-w-2xl text-neutral-400"
             >
               {description}
             </motion.p>

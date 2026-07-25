@@ -1,379 +1,345 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { TerminalHeader } from '../components/TerminalHeader';
-import { CheckCircle, ExternalLink, Github, Filter, Image, X } from 'lucide-react';
-import { ImageLightbox } from '../components/ImageLightbox';
-import { CONTACT, PROJECTS_BY_CATEGORY } from '../data/portfolio';
+import {
+  ArrowRight,
+  CalendarDays,
+  Camera,
+  CheckCircle2,
+  ExternalLink,
+  FileCode2,
+  Filter,
+  Github,
+  Search,
+  ShieldCheck,
+  TerminalSquare,
+} from 'lucide-react';
+import { Link } from 'react-router-dom';
+import {
+  PROJECT_FOCUSES,
+  PROJECTS,
+  type PortfolioProject,
+  type ProjectFocus,
+} from '../data/projects';
+
+const getFact = (project: PortfolioProject, label: string) =>
+  project.repositoryFacts.find((fact) => fact.label === label)?.value ?? 'Not listed';
 
 export const Projects = () => {
-  const [activeFilter, setActiveFilter] = useState('all');
-  const [selectedProject, setSelectedProject] = useState<(typeof PROJECTS_BY_CATEGORY.all)[number] | null>(null);
-  const [zoomImage, setZoomImage] = useState<{ src: string; alt: string; caption?: string } | null>(null);
+  const [activeFocus, setActiveFocus] = useState<'All' | ProjectFocus>('All');
+  const [query, setQuery] = useState('');
 
-  const filters = [
-    { id: 'all', label: 'All Highlights', count: PROJECTS_BY_CATEGORY.all.length },
-    { id: 'devops', label: 'DevOps', count: PROJECTS_BY_CATEGORY.devops.length },
-  ];
+  const filteredProjects = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
 
-  const getProjects = () => {
-    return PROJECTS_BY_CATEGORY[activeFilter as keyof typeof PROJECTS_BY_CATEGORY] || PROJECTS_BY_CATEGORY.all;
-  };
+    return PROJECTS.filter((project) => {
+      const matchesFocus =
+        activeFocus === 'All' || project.focusAreas.includes(activeFocus);
+      const searchableText = [
+        project.title,
+        project.description,
+        project.platform,
+        project.status,
+        ...project.technologies,
+        ...project.focusAreas,
+      ]
+        .join(' ')
+        .toLowerCase();
+
+      return matchesFocus && (!normalizedQuery || searchableText.includes(normalizedQuery));
+    });
+  }, [activeFocus, query]);
+
+  const screenshotCount = PROJECTS.reduce(
+    (total, project) => total + project.screenshots.length,
+    0,
+  );
+  const evidenceCount = PROJECTS.reduce(
+    (total, project) => total + project.evidence.length,
+    0,
+  );
+  const liveCount = PROJECTS.filter((project) => project.websiteLink).length;
 
   return (
     <div className="min-h-screen bg-bg-page">
-      {/* Terminal Header */}
-      <TerminalHeader
-        command="cat delivery_highlights.log"
-        description="Selected DevOps and cloud implementation highlights from professional experience"
-      />
-
-      {/* Filter Tabs */}
-      <section className="py-12 bg-bg-surface/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <header className="border-b border-neutral-800 bg-bg-surface/50">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-18">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="flex flex-wrap justify-center gap-4"
+            className="max-w-4xl"
           >
-            {filters.map((filter) => (
-              <button
-                key={filter.id}
-                onClick={() => setActiveFilter(filter.id)}
-                className={`flex items-center space-x-2 px-6 py-3 rounded-lg font-mono font-medium transition-all duration-200 ${
-                  activeFilter === filter.id
-                    ? 'bg-primary-500 text-bg-surface shadow-glow'
-                    : 'bg-bg-elevated text-neutral-200 border border-neutral-700 hover:border-primary-500/50 hover:text-primary-500'
-                }`}
-              >
-                <Filter size={16} />
-                <span>{filter.label}</span>
-                <span className={`text-xs px-2 py-1 rounded-full ${
-                  activeFilter === filter.id ? 'bg-bg-surface text-primary-500' : 'bg-neutral-700 text-neutral-400'
-                }`}>
-                  {filter.count}
-                </span>
-              </button>
-            ))}
+            <div className="mb-4 flex items-center gap-2 font-mono text-sm text-accent-500">
+              <TerminalSquare className="h-4 w-4" />
+              $ gh repo list 852hamza --verified
+            </div>
+            <h1 className="font-mono text-4xl font-bold text-neutral-100 md:text-6xl">
+              Verified GitHub Projects
+            </h1>
+            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-neutral-300">
+              Public repositories selected for verifiable DevOps, application, database, and
+              deployment work. Every entry links to source files, documents how to run the project,
+              and includes screenshots from the repository or deployed system.
+            </p>
+            <div className="mt-6 flex max-w-3xl items-start gap-3 border-l-2 border-primary-500 bg-bg-elevated px-4 py-3 text-sm leading-relaxed text-neutral-300">
+              <ShieldCheck className="mt-0.5 h-5 w-5 flex-none text-primary-500" />
+              <p>
+                Empty repositories, forks, copied course projects, sensitive document samples, and
+                unverifiable result claims are excluded. Labs and third-party sample applications
+                are identified explicitly on their detail pages.
+              </p>
+            </div>
           </motion.div>
-        </div>
-      </section>
 
-      {/* Projects Grid */}
-      <section className="py-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            layout
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          <motion.dl
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-neutral-800 bg-neutral-800 lg:grid-cols-4"
           >
-            {getProjects().map((project, index) => (
-              <motion.div
-                key={project.title}
-                layout
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-                onClick={() => setSelectedProject(project)}
-                className="bg-bg-surface border border-neutral-700 rounded-xl overflow-hidden group hover:border-primary-500/50 transition-all duration-300 shadow-card hover:shadow-card-hover cursor-pointer"
+            {[
+              { label: 'Verified repositories', value: PROJECTS.length, icon: Github },
+              { label: 'Project screenshots', value: screenshotCount, icon: Camera },
+              { label: 'Source evidence links', value: evidenceCount, icon: FileCode2 },
+              { label: 'Live deployments', value: liveCount, icon: CheckCircle2 },
+            ].map((stat) => (
+              <div key={stat.label} className="bg-bg-surface px-5 py-5">
+                <stat.icon className="mb-3 h-5 w-5 text-primary-500" />
+                <dd className="font-mono text-2xl font-bold text-neutral-100">{stat.value}</dd>
+                <dt className="mt-1 text-xs text-neutral-500">{stat.label}</dt>
+              </div>
+            ))}
+          </motion.dl>
+        </div>
+      </header>
+
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <section
+          className="border-y border-neutral-800 py-6"
+          aria-labelledby="project-filters-heading"
+        >
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
+            <div className="min-w-0 lg:flex-1">
+              <h2
+                id="project-filters-heading"
+                className="flex items-center gap-2 text-sm font-semibold text-neutral-300"
               >
-                {/* Project Image */}
-                <div className="relative aspect-video overflow-hidden">
+                <Filter className="h-4 w-4 text-primary-500" />
+                Filter by engineering focus
+              </h2>
+              <div
+                className="mt-3 flex gap-2 overflow-x-auto pb-2 lg:flex-wrap lg:overflow-visible"
+                aria-label="Project focus filters"
+              >
+                {PROJECT_FOCUSES.map((focus) => {
+                  const count =
+                    focus === 'All'
+                      ? PROJECTS.length
+                      : PROJECTS.filter((project) => project.focusAreas.includes(focus)).length;
+
+                  return (
+                    <button
+                      key={focus}
+                      type="button"
+                      onClick={() => setActiveFocus(focus)}
+                      aria-pressed={activeFocus === focus}
+                      className={`flex min-h-10 flex-none items-center gap-2 rounded-md border px-3 py-2 text-sm font-medium transition-colors ${
+                        activeFocus === focus
+                          ? 'border-primary-500 bg-primary-500 text-bg-page'
+                          : 'border-neutral-700 bg-bg-elevated text-neutral-300 hover:border-primary-500/60 hover:text-primary-500'
+                      }`}
+                    >
+                      <span>{focus}</span>
+                      <span
+                        className={`font-mono text-xs ${
+                          activeFocus === focus ? 'text-bg-page/70' : 'text-neutral-500'
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <label className="relative block w-full lg:mt-7 lg:max-w-xs lg:flex-none">
+              <span className="sr-only">Search projects</span>
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+              <input
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Search tools, platform, or project"
+                className="min-h-11 w-full rounded-md border border-neutral-700 bg-bg-elevated py-2 pl-10 pr-4 text-sm text-neutral-100 outline-none transition-colors placeholder:text-neutral-600 focus:border-primary-500"
+              />
+            </label>
+          </div>
+        </section>
+
+        <div className="mb-6 mt-8 flex items-center justify-between gap-4">
+          <p className="font-mono text-sm text-neutral-500">
+            Showing <span className="text-neutral-200">{filteredProjects.length}</span> of{' '}
+            {PROJECTS.length}
+          </p>
+          {(activeFocus !== 'All' || query) && (
+            <button
+              type="button"
+              onClick={() => {
+                setActiveFocus('All');
+                setQuery('');
+              }}
+              className="text-sm font-medium text-primary-500 hover:text-primary-400"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+
+        {filteredProjects.length > 0 ? (
+          <div className="grid gap-6 lg:grid-cols-2">
+            {filteredProjects.map((project, index) => (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: Math.min(index * 0.04, 0.2) }}
+                className="group flex h-full flex-col overflow-hidden rounded-lg border border-neutral-800 bg-bg-surface transition-colors hover:border-primary-500/50"
+              >
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="relative block aspect-[16/9] overflow-hidden bg-neutral-950"
+                  aria-label={`View details for ${project.title}`}
+                >
                   <img
-                    src={project.image}
-                    alt={project.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(event) => {
-                      event.currentTarget.src = 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80';
-                    }}
+                    src={project.thumbnail}
+                    alt={project.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-bg-surface via-transparent to-transparent opacity-60" />
-                  
-                  {/* Project Type Badge */}
-                  <div className="absolute top-4 right-4">
-                    <span className={`px-3 py-1 rounded-full text-xs font-mono font-medium ${
-                      project.category === 'devops' 
-                        ? 'bg-green-500/20 text-green-500 border border-green-500/30'
-                        : 'bg-blue-500/20 text-blue-500 border border-blue-500/30'
-                    }`}>
-                      {project.category === 'devops' ? 'DevOps' : 'Full-Stack'}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+                  <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+                    <span className="rounded border border-primary-400/40 bg-black/75 px-2 py-1 text-xs font-semibold text-primary-300 backdrop-blur-sm">
+                      {project.platform}
+                    </span>
+                    <span className="rounded border border-white/20 bg-black/75 px-2 py-1 text-xs text-white/85 backdrop-blur-sm">
+                      {project.status}
                     </span>
                   </div>
-                </div>
+                  <div className="absolute bottom-3 right-4 flex items-center gap-1.5 rounded bg-black/75 px-2 py-1 text-xs text-white/80 backdrop-blur-sm">
+                    <Camera className="h-3.5 w-3.5" />
+                    {project.screenshots.length} screenshots
+                  </div>
+                </Link>
 
-                {/* Project Content */}
-                <div className="p-6 space-y-4">
-                  {/* Title */}
-                  <h3 className="font-mono text-xl font-bold text-primary-500 group-hover:text-primary-400 transition-colors">
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-neutral-500">
+                    <span className="flex items-center gap-1.5">
+                      <Github className="h-3.5 w-3.5 text-neutral-400" />
+                      {getFact(project, 'Repository')}
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <CalendarDays className="h-3.5 w-3.5 text-accent-500" />
+                      Updated {getFact(project, 'Last repository push')}
+                    </span>
+                  </div>
+
+                  <h2 className="mt-4 text-xl font-semibold leading-snug text-neutral-100 sm:text-2xl">
                     {project.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-neutral-200 text-sm leading-relaxed line-clamp-3">
+                  </h2>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-neutral-400">
                     {project.description}
                   </p>
 
-                  {/* Technologies */}
-                  <div className="flex flex-wrap gap-2">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 bg-neutral-800 text-neutral-300 text-xs rounded border border-neutral-700 hover:border-primary-500/30 transition-colors"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                    {project.technologies.length > 4 && (
-                      <span className="px-2 py-1 bg-neutral-800 text-neutral-400 text-xs rounded border border-neutral-700">
-                        +{project.technologies.length - 4} more
-                      </span>
-                    )}
-                  </div>
-
-                  {/* Action Buttons */}
-                  {(project.githubLink || project.websiteLink) && (
-                  <div className="flex items-center space-x-4 pt-4" onClick={(event) => event.stopPropagation()}>
-                    {project.githubLink && (
-                      <a
-                        href={project.githubLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center space-x-2 text-neutral-400 hover:text-primary-500 transition-colors group/btn"
-                      >
-                        <Github size={16} className="group-hover/btn:scale-110 transition-transform" />
-                        <span className="text-sm font-mono">Code</span>
-                      </a>
-                    )}
-
-                    {project.websiteLink && (
-                      <a
-                        href={project.websiteLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center space-x-2 text-neutral-400 hover:text-primary-500 transition-colors group/btn"
-                      >
-                        <ExternalLink size={16} className="group-hover/btn:scale-110 transition-transform" />
-                        <span className="text-sm font-mono">Live</span>
-                      </a>
-                    )}
-                  </div>
-                  )}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-
-          {/* Empty State */}
-          {getProjects().length === 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="text-center py-24"
-            >
-              <div className="font-mono text-4xl text-neutral-600 mb-4">404</div>
-              <div className="text-neutral-400">No projects found in this category.</div>
-            </motion.div>
-          )}
-        </div>
-      </section>
-
-      {/* Terminal-style project summary */}
-      <section className="py-24 bg-bg-elevated">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="bg-bg-surface border border-neutral-700 rounded-xl p-8 font-mono"
-          >
-            <div className="space-y-4">
-              <div className="text-accent-500">
-                $ cat project_summary.txt
-              </div>
-              
-              <div className="space-y-2 text-neutral-200">
-                <div className="flex justify-between">
-                  <span>Total Highlights:</span>
-                  <span className="text-primary-500">{PROJECTS_BY_CATEGORY.all.length}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>DevOps / Cloud:</span>
-                  <span className="text-primary-500">{PROJECTS_BY_CATEGORY.devops.length}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Technologies Used:</span>
-                  <span className="text-primary-500">
-                    {new Set(PROJECTS_BY_CATEGORY.all.flatMap(p => p.technologies)).size}+
-                  </span>
-                </div>
-              </div>
-
-              <div className="pt-4 border-t border-neutral-700 text-sm text-neutral-400">
-                <div className="flex items-center space-x-2">
-                  <span className="text-accent-500">$</span>
-                  <span>echo "Public repositories and deeper case studies will be added as portfolio projects are completed"</span>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            viewport={{ once: true }}
-            className="bg-gradient-to-br from-bg-elevated to-bg-surface border border-primary-500/20 p-12 rounded-2xl shadow-glow"
-          >
-            <h2 className="font-mono text-3xl md:text-4xl font-bold text-primary-500 mb-6">
-              Interested in Collaboration?
-            </h2>
-            <p className="text-xl text-neutral-200 mb-8 leading-relaxed">
-              These highlights show the kind of cloud and DevOps work I handle in production environments.
-              Public portfolio projects and detailed case studies will be added as they are completed.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <a
-                href={CONTACT.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-8 py-4 bg-primary-500 text-bg-surface font-semibold rounded-lg hover:bg-primary-700 transition-all duration-200 shadow-glow hover:shadow-card-hover"
-              >
-                <Github className="mr-2 h-5 w-5" />
-                View All Projects
-              </a>
-              <a
-                href="/contact"
-                className="inline-flex items-center justify-center px-8 py-4 border-2 border-neutral-600 text-neutral-200 hover:border-primary-500 hover:text-primary-500 font-semibold rounded-lg transition-all duration-200"
-              >
-                <ExternalLink className="mr-2 h-5 w-5" />
-                Start a Project
-              </a>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {selectedProject && (
-        <div
-          className="fixed inset-0 z-[80] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-          onClick={() => setSelectedProject(null)}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            onClick={(event) => event.stopPropagation()}
-            className="w-full max-w-6xl max-h-[90vh] overflow-y-auto bg-bg-elevated border border-primary-500/30 rounded-xl shadow-modal"
-          >
-            <div className="sticky top-0 z-10 flex items-center justify-between gap-4 p-5 border-b border-neutral-700 bg-bg-elevated">
-              <div>
-                <div className="font-mono text-accent-500 text-sm">$ open highlight --details</div>
-                <h3 className="font-mono text-2xl md:text-3xl font-bold text-primary-500">{selectedProject.title}</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedProject(null)}
-                className="p-2 rounded-lg border border-neutral-700 text-neutral-300 hover:text-primary-500 hover:border-primary-500"
-                aria-label="Close project details"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <div className="p-6 space-y-8">
-              <div className="grid lg:grid-cols-5 gap-6">
-                <div className="lg:col-span-3 space-y-4">
-                  <button
-                    type="button"
-                    onClick={() => setZoomImage({ src: selectedProject.screenshots?.[0] || selectedProject.image, alt: selectedProject.title, caption: selectedProject.title })}
-                    className="w-full aspect-video rounded-lg overflow-hidden border border-neutral-700 bg-bg-surface"
-                  >
-                    <img src={selectedProject.screenshots?.[0] || selectedProject.image} alt={selectedProject.title} className="w-full h-full object-cover" />
-                  </button>
-                  <div className="grid sm:grid-cols-2 gap-4">
-                    {(selectedProject.screenshots || [selectedProject.image]).slice(0, 2).map((screenshot) => (
-                      <button
-                        key={screenshot}
-                        type="button"
-                        onClick={() => setZoomImage({ src: screenshot, alt: `${selectedProject.title} placeholder`, caption: selectedProject.title })}
-                        className="aspect-video rounded-lg overflow-hidden border border-neutral-700 bg-bg-surface"
-                      >
-                        <img src={screenshot} alt={`${selectedProject.title} placeholder`} className="w-full h-full object-cover" />
-                      </button>
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-neutral-400">
-                    <Image className="w-4 h-4 text-accent-500" />
-                    <span>Placeholder screenshots are included now; replace these with real project screenshots later.</span>
-                  </div>
-                </div>
-
-                <div className="lg:col-span-2 space-y-4">
-                  <div className="bg-bg-surface border border-neutral-700 rounded-lg p-5">
-                    <div className="text-sm text-neutral-400 mb-1">Role</div>
-                    <div className="text-neutral-100 font-semibold">{selectedProject.role}</div>
-                  </div>
-                  <div className="bg-bg-surface border border-neutral-700 rounded-lg p-5">
-                    <div className="text-sm text-neutral-400 mb-1">Outcome</div>
-                    <div className="text-primary-500 font-mono">{selectedProject.outcome}</div>
-                  </div>
-                  <div className="bg-bg-surface border border-neutral-700 rounded-lg p-5">
-                    <div className="text-sm text-neutral-400 mb-3">Technology Stack</div>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedProject.technologies.map((tech) => (
-                        <span key={tech} className="px-2 py-1 bg-neutral-800 text-neutral-300 text-xs rounded border border-neutral-700">
-                          {tech}
-                        </span>
-                      ))}
+                  <dl className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-md border border-neutral-800 bg-neutral-800 sm:grid-cols-3">
+                    <div className="min-w-0 bg-neutral-950 px-3 py-3">
+                      <dt className="text-[11px] uppercase text-neutral-600">Maturity</dt>
+                      <dd className="mt-1 text-xs leading-snug text-neutral-300">
+                        {project.maturity}
+                      </dd>
                     </div>
-                  </div>
-                </div>
-              </div>
+                    <div className="min-w-0 bg-neutral-950 px-3 py-3">
+                      <dt className="text-[11px] uppercase text-neutral-600">Evidence files</dt>
+                      <dd className="mt-1 font-mono text-sm text-neutral-300">
+                        {project.evidence.length}
+                      </dd>
+                    </div>
+                    <div className="min-w-0 bg-neutral-950 px-3 py-3">
+                      <dt className="text-[11px] uppercase text-neutral-600">Verified</dt>
+                      <dd className="mt-1 text-xs text-neutral-300">{project.lastVerified}</dd>
+                    </div>
+                  </dl>
 
-              <div className="grid lg:grid-cols-2 gap-6">
-                <div className="bg-bg-surface border border-neutral-700 rounded-lg p-6">
-                  <h4 className="font-mono text-xl text-primary-500 mb-4">Overview</h4>
-                  <p className="text-neutral-300 leading-relaxed">{selectedProject.description}</p>
-                </div>
-                <div className="bg-bg-surface border border-neutral-700 rounded-lg p-6">
-                  <h4 className="font-mono text-xl text-primary-500 mb-4">Implementation Steps</h4>
-                  <div className="space-y-3">
-                    {selectedProject.steps?.map((step, index) => (
-                      <div key={step} className="flex gap-3">
-                        <div className="w-7 h-7 flex-shrink-0 rounded-full bg-primary-500 text-bg-surface font-bold text-sm flex items-center justify-center">
-                          {index + 1}
-                        </div>
-                        <p className="text-neutral-300 text-sm leading-relaxed">{step}</p>
-                      </div>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.technologies.slice(0, 6).map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded border border-neutral-800 bg-neutral-900 px-2 py-1 text-xs text-neutral-400"
+                      >
+                        {technology}
+                      </span>
                     ))}
+                    {project.technologies.length > 6 && (
+                      <span className="rounded border border-neutral-800 px-2 py-1 text-xs text-neutral-500">
+                        +{project.technologies.length - 6}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-neutral-800 pt-5">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="inline-flex min-h-10 items-center gap-2 font-mono text-sm font-semibold text-primary-500 hover:text-primary-400"
+                    >
+                      View project evidence
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-10 items-center gap-2 rounded-md border border-neutral-700 px-3 py-2 text-sm font-medium text-neutral-300 hover:border-primary-500 hover:text-primary-500"
+                    >
+                      <Github className="h-4 w-4" />
+                      GitHub
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
                   </div>
                 </div>
-              </div>
+              </motion.article>
+            ))}
+          </div>
+        ) : (
+          <div className="border-y border-neutral-800 py-16 text-center">
+            <Search className="mx-auto h-8 w-8 text-neutral-600" />
+            <h2 className="mt-4 text-xl font-semibold text-neutral-200">No matching projects</h2>
+            <p className="mt-2 text-sm text-neutral-500">
+              Change the focus filter or search term.
+            </p>
+          </div>
+        )}
 
-              <div className="bg-primary-500/10 border border-primary-500/30 rounded-lg p-5">
-                <div className="flex gap-3">
-                  <CheckCircle className="w-5 h-5 text-primary-500 flex-shrink-0 mt-0.5" />
-                  <p className="text-neutral-200">
-                    This modal is ready for your real architecture diagrams, dashboard screenshots, CI/CD screenshots, or terminal output captures when you finish each public portfolio project.
-                  </p>
-                </div>
-              </div>
+        <section className="mt-16 border-t border-neutral-800 pt-10">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+            <div>
+              <h2 className="font-mono text-2xl font-bold text-neutral-100">
+                Need help with cloud delivery?
+              </h2>
+              <p className="mt-2 max-w-2xl text-neutral-400">
+                Discuss infrastructure automation, CI/CD, containers, cloud migrations, monitoring,
+                or production troubleshooting.
+              </p>
             </div>
-          </motion.div>
-        </div>
-      )}
-      {zoomImage && (
-        <ImageLightbox
-          src={zoomImage.src}
-          alt={zoomImage.alt}
-          caption={zoomImage.caption}
-          onClose={() => setZoomImage(null)}
-        />
-      )}
+            <Link
+              to="/contact"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-primary-500 px-5 py-3 font-semibold text-primary-500 hover:bg-primary-500 hover:text-bg-page"
+            >
+              Discuss a project
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </section>
+      </div>
     </div>
   );
 };

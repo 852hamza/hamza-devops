@@ -1,11 +1,33 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Award, Briefcase, BriefcaseBusiness, CheckCircle, Cloud, Download, ExternalLink, Github, Code2, Server, Star, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Award,
+  Briefcase,
+  BriefcaseBusiness,
+  CheckCircle,
+  Cloud,
+  Code2,
+  Download,
+  ExternalLink,
+  Github,
+  MapPin,
+  Server,
+  Star,
+  X,
+} from 'lucide-react';
 import { Grid3DBackground } from '../components/Grid3D';
 import { ImageLightbox } from '../components/ImageLightbox';
-import { Typewriter } from '../components/Typewriter';
-import { CERTIFICATIONS, CLOUD_CAPABILITIES, CONTACT, EXPERIENCE, FIVERR_PROFILE, HERO_CONTENT, SKILLS, PROJECTS } from '../data/portfolio';
+import {
+  CERTIFICATIONS,
+  CLOUD_CAPABILITIES,
+  EXPERIENCE,
+  FIVERR_PROFILE,
+  HERO_CONTENT,
+  PROJECTS,
+  SKILLS,
+} from '../data/portfolio';
 
 export const Home = () => {
   const [activePanel, setActivePanel] = useState<'experience' | 'cloud' | 'highlights' | 'certifications' | null>(null);
@@ -15,7 +37,7 @@ export const Home = () => {
   const stats = [
     { label: 'Years Experience', value: '4+', panel: 'experience' as const, icon: Briefcase },
     { label: 'Cloud Platforms', value: '5+', panel: 'cloud' as const, icon: Cloud },
-    { label: 'Delivery Highlights', value: `${PROJECTS.length}`, panel: 'highlights' as const, icon: Server },
+    { label: 'GitHub Projects', value: `${PROJECTS.length}`, panel: 'highlights' as const, icon: Server },
     { label: 'Certifications', value: `${CERTIFICATIONS.length}`, panel: 'certifications' as const, icon: Award },
   ];
 
@@ -27,64 +49,85 @@ export const Home = () => {
       <Grid3DBackground />
       
       {/* Main Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
+      <section className="relative flex items-center justify-center px-4 py-12 sm:min-h-[calc(100svh-9rem)] sm:px-6 sm:py-16 lg:h-[calc(100svh-10rem)] lg:min-h-[640px] lg:max-h-[780px] lg:px-8">
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-8"
+            className="space-y-6 sm:space-y-8"
           >
             {/* Terminal prompt */}
-            <div className="font-mono text-2xl md:text-3xl lg:text-4xl font-bold tracking-wide">
+            <div className="font-mono text-xl font-bold tracking-wide sm:text-2xl md:text-3xl lg:text-4xl">
               <span className="text-accent-500 mr-3">$</span>
               <span className="text-primary-500">whoami</span>
             </div>
 
-            {/* Typewriter heading */}
-            <div className="font-mono text-4xl md:text-6xl lg:text-8xl font-bold tracking-tight text-primary-500">
-              <Typewriter text="M Hamza Shabbir" delay={80} />
-              <span className="terminal-cursor ml-2" />
-            </div>
+            <h1 className="font-mono text-3xl font-bold tracking-normal text-primary-500 sm:text-4xl md:text-6xl lg:text-8xl">
+              M Hamza Shabbir
+            </h1>
 
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 1.8 }}
-              className="font-mono text-lg md:text-2xl text-accent-500"
+              transition={{ delay: 0.1 }}
+              className="font-mono text-base text-accent-500 sm:text-lg md:text-2xl"
             >
-              DevOps Engineer - AWS, Azure & Google Cloud Certified
+              DevOps Consultant & Multi-Cloud Engineer | AWS, Azure & GCP
             </motion.div>
 
             {/* Subtitle */}
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 2 }}
-              className="text-xl md:text-2xl text-neutral-200 max-w-4xl mx-auto leading-relaxed"
+              transition={{ delay: 0.2 }}
+              className="mx-auto max-w-4xl text-base leading-relaxed text-neutral-200 sm:text-xl md:text-2xl"
             >
               {HERO_CONTENT}
             </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.25 }}
+              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs text-neutral-400 sm:text-sm"
+            >
+              <span className="inline-flex items-center gap-2">
+                <CheckCircle className="h-4 w-4 text-primary-500" />
+                Available for cloud and DevOps projects
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-accent-500" />
+                Lahore, Pakistan | Remote collaboration
+              </span>
+            </motion.div>
 
             {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 2.5 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-8"
+              transition={{ delay: 0.3 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-4"
             >
               <Link
-                to="/projects"
-                className="group inline-flex items-center px-8 py-4 border-2 border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-bg-surface transition-all duration-200 font-semibold tracking-wide rounded-lg shadow-glow hover:shadow-card-hover"
+                to="/devops-consulting"
+                className="group inline-flex items-center rounded-lg bg-primary-500 px-6 py-3 font-semibold tracking-wide text-bg-page shadow-glow transition-all duration-200 hover:bg-primary-400 hover:shadow-card-hover sm:px-8 sm:py-4"
               >
-                <Code2 className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
-                View Projects
+                <BriefcaseBusiness className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+                DevOps Consulting
+              </Link>
+              <Link
+                to="/projects"
+                className="group inline-flex items-center rounded-lg border-2 border-primary-500 px-6 py-3 font-semibold tracking-wide text-primary-500 transition-all duration-200 hover:bg-primary-500 hover:text-bg-surface sm:px-8 sm:py-4"
+              >
+                <Code2 className="mr-2 h-5 w-5 transition-transform group-hover:scale-110" />
+                Verified Projects
               </Link>
               <a
                 href="/hamza_resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center px-8 py-4 border-2 border-neutral-600 bg-neutral-800 text-neutral-200 hover:border-primary-500 hover:text-primary-500 transition-all duration-200 font-semibold tracking-wide rounded-lg"
+                className="group inline-flex items-center rounded-lg border-2 border-neutral-600 bg-neutral-800 px-6 py-3 font-semibold tracking-wide text-neutral-200 transition-all duration-200 hover:border-primary-500 hover:text-primary-500 sm:px-8 sm:py-4"
               >
                 <Download className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
                 Resume
@@ -95,7 +138,7 @@ export const Home = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="py-24 relative z-10 bg-bg-surface/50 backdrop-blur-sm">
+      <section className="relative z-10 bg-bg-surface/50 py-12 backdrop-blur-sm sm:py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
@@ -132,6 +175,98 @@ export const Home = () => {
         </div>
       </section>
 
+      <section className="relative z-10 border-y border-neutral-800 bg-bg-surface/30 py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div>
+              <div className="mb-3 font-mono text-sm text-accent-500">
+                $ gh repo list 852hamza --limit 3
+              </div>
+              <h2 className="font-mono text-3xl font-bold text-primary-500 md:text-4xl">
+                Selected GitHub Work
+              </h2>
+              <p className="mt-3 max-w-2xl text-neutral-400">
+                Repository-backed work with real screenshots, source evidence, run steps, and
+                production-hardening notes.
+              </p>
+            </div>
+            <Link
+              to="/projects"
+              className="inline-flex min-h-11 items-center gap-2 self-start font-mono text-sm font-semibold text-primary-500 hover:text-primary-400 md:self-auto"
+            >
+              View all verified projects
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="grid gap-6 lg:grid-cols-3">
+            {PROJECTS.slice(0, 3).map((project, index) => (
+              <motion.article
+                key={project.slug}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ delay: index * 0.08, duration: 0.4 }}
+                viewport={{ once: true }}
+                className="group flex h-full flex-col overflow-hidden rounded-lg border border-neutral-800 bg-bg-elevated hover:border-primary-500/50"
+              >
+                <Link
+                  to={`/projects/${project.slug}`}
+                  className="block aspect-video overflow-hidden bg-neutral-950"
+                  aria-label={`View ${project.title}`}
+                >
+                  <img
+                    src={project.thumbnail}
+                    alt={project.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </Link>
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="font-mono text-xs text-accent-500">
+                    {project.platform} | {project.status}
+                  </div>
+                  <h3 className="mt-3 text-xl font-semibold leading-snug text-neutral-100">
+                    {project.shortTitle}
+                  </h3>
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-neutral-400">
+                    {project.description}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {project.technologies.slice(0, 4).map((technology) => (
+                      <span
+                        key={technology}
+                        className="rounded border border-neutral-700 bg-neutral-900 px-2 py-1 text-xs text-neutral-400"
+                      >
+                        {technology}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="mt-auto flex items-center justify-between gap-4 border-t border-neutral-800 pt-5">
+                    <Link
+                      to={`/projects/${project.slug}`}
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-primary-500 hover:text-primary-400"
+                    >
+                      Project details
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <a
+                      href={project.githubLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-neutral-700 text-neutral-400 hover:border-primary-500 hover:text-primary-500"
+                      aria-label={`Open ${project.shortTitle} on GitHub`}
+                    >
+                      <Github className="h-4 w-4" />
+                    </a>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Fiverr Proof Section */}
       <section className="py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -163,10 +298,13 @@ export const Home = () => {
                   <div className="text-xs text-neutral-500">orders completed</div>
                 </div>
                 <div className="rounded-lg border border-neutral-700 bg-bg-surface p-4">
-                  <div className="font-mono text-xl text-primary-500">{FIVERR_PROFILE.earningsToDate}</div>
-                  <div className="text-xs text-neutral-500">earned</div>
+                  <div className="font-mono text-xl text-primary-500">{FIVERR_PROFILE.sellerLevel}</div>
+                  <div className="text-xs text-neutral-500">seller status</div>
                 </div>
               </div>
+              <p className="mb-5 text-xs text-neutral-500">
+                Public profile figures checked {FIVERR_PROFILE.lastVerified}.
+              </p>
               <a
                 href={FIVERR_PROFILE.publicGigUrl}
                 target="_blank"
@@ -221,10 +359,10 @@ export const Home = () => {
             className="text-center mb-12"
           >
             <h2 className="font-mono text-3xl md:text-4xl font-bold text-primary-500 mb-4">
-              Verified Certifications
+              Credentials & Training
             </h2>
             <p className="text-neutral-400 max-w-2xl mx-auto">
-              AWS, Microsoft Azure, Google Cloud, GitHub, and DevSecOps credentials. Click any certificate to preview it.
+              Current and previously earned cloud credentials with transparent issue and expiry dates.
             </p>
           </motion.div>
 
@@ -242,13 +380,24 @@ export const Home = () => {
               >
                 <div className="aspect-video bg-black overflow-hidden">
                   <img
-                    src={certificate.image}
+                    src={certificate.thumbnail}
                     alt={certificate.title}
                     className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
                   />
                 </div>
                 <div className="p-5">
-                  <div className="font-mono text-xs text-accent-500 mb-2">{certificate.provider}</div>
+                  <div className="mb-2 flex items-center justify-between gap-3">
+                    <div className="font-mono text-xs text-accent-500">{certificate.provider}</div>
+                    <span className={`rounded border px-2 py-0.5 text-[10px] font-semibold ${
+                      certificate.status === 'Active'
+                        ? 'border-primary-500/40 text-primary-500'
+                        : certificate.status === 'Expired'
+                          ? 'border-amber-500/40 text-amber-400'
+                          : 'border-neutral-600 text-neutral-400'
+                    }`}>
+                      {certificate.status}
+                    </span>
+                  </div>
                   <h3 className="text-neutral-100 font-semibold leading-snug mb-3">{certificate.title}</h3>
                   <div className="flex flex-wrap gap-2">
                     {certificate.skills.slice(0, 3).map((skill) => (
@@ -302,6 +451,8 @@ export const Home = () => {
                 <img
                   src={skill.icon}
                   alt={skill.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-8 h-8 mx-auto mb-3 filter brightness-0 invert opacity-70 group-hover:opacity-100 transition-opacity"
                 />
                 <div className="font-mono text-sm text-neutral-200 font-medium">
@@ -330,38 +481,37 @@ export const Home = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 relative z-10 bg-gradient-to-b from-transparent to-bg-elevated/30">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="relative z-10 border-t border-neutral-800 bg-bg-surface/40 py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="bg-bg-elevated border border-primary-500/20 p-12 rounded-2xl shadow-glow"
+            className="border-l-2 border-primary-500 py-4 pl-6 text-left sm:pl-8"
           >
-            <h2 className="font-mono text-3xl md:text-4xl font-bold text-primary-500 mb-6">
-              Ready to Deploy Your Vision?
+            <h2 className="font-mono text-3xl font-bold text-neutral-100 md:text-4xl">
+              Plan the Next Infrastructure Change
             </h2>
-            <p className="text-xl text-neutral-200 mb-8 leading-relaxed">
-              Let's build reliable infrastructure together. From Terraform automation to Kubernetes deployments, 
-              CI/CD pipelines, monitoring, and cloud security, I can help move your systems toward production confidence.
+            <p className="mb-8 mt-5 max-w-3xl text-lg leading-relaxed text-neutral-300">
+              Share the current stack, delivery constraint, or production issue. We can define a
+              practical scope across Terraform, Kubernetes, CI/CD, monitoring, cloud security,
+              or Linux operations.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col gap-4 sm:flex-row">
+              <Link
+                to="/devops-consulting"
+                className="inline-flex items-center justify-center rounded-md bg-primary-500 px-8 py-4 font-semibold text-bg-page transition-colors hover:bg-primary-400"
+              >
+                <BriefcaseBusiness className="mr-2 h-5 w-5" />
+                Review Consulting Services
+              </Link>
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center px-8 py-4 bg-primary-500 text-bg-surface font-semibold rounded-lg hover:bg-primary-700 transition-all duration-200 shadow-glow hover:shadow-card-hover"
+                className="inline-flex items-center justify-center rounded-md border border-neutral-600 px-8 py-4 font-semibold text-neutral-200 transition-colors hover:border-primary-500 hover:text-primary-500"
               >
-                Start a Project
+                Discuss a Project
               </Link>
-              <a
-                href={CONTACT.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-8 py-4 border-2 border-neutral-600 text-neutral-200 hover:border-primary-500 hover:text-primary-500 font-semibold rounded-lg transition-all duration-200"
-              >
-                <Github className="mr-2 h-5 w-5" />
-                View Code
-              </a>
             </div>
           </motion.div>
         </div>
@@ -389,7 +539,7 @@ export const Home = () => {
                   {activeCertificate?.title ||
                     (activePanel === 'experience' ? 'Professional Experience' :
                     activePanel === 'cloud' ? 'Cloud, VPS & Hosting Stack' :
-                    activePanel === 'highlights' ? 'Delivery Highlights' :
+                    activePanel === 'highlights' ? 'Verified GitHub Projects' :
                     'Certifications')}
                 </h3>
               </div>
@@ -435,6 +585,18 @@ export const Home = () => {
                       <div className="bg-bg-surface border border-neutral-700 rounded-lg p-5">
                         <div className="text-sm text-neutral-400">Expires</div>
                         <div className="text-neutral-100">{activeCertificate.expires}</div>
+                      </div>
+                    </div>
+                    <div className="bg-bg-surface border border-neutral-700 rounded-lg p-5">
+                      <div className="text-sm text-neutral-400">Current status</div>
+                      <div className={
+                        activeCertificate.status === 'Active'
+                          ? 'text-primary-500 font-semibold'
+                          : activeCertificate.status === 'Expired'
+                            ? 'text-amber-400 font-semibold'
+                            : 'text-neutral-200 font-semibold'
+                      }>
+                        {activeCertificate.status}
                       </div>
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -519,7 +681,13 @@ export const Home = () => {
                       className="text-left bg-bg-surface border border-neutral-700 rounded-lg overflow-hidden hover:border-primary-500/60 transition-colors"
                     >
                       <div className="aspect-video bg-black overflow-hidden">
-                        <img src={certificate.image} alt={certificate.title} className="w-full h-full object-cover object-center" />
+                        <img
+                          src={certificate.thumbnail}
+                          alt={certificate.title}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover object-center"
+                        />
                       </div>
                       <div className="p-4">
                         <div className="text-accent-500 text-xs font-mono mb-1">{certificate.provider}</div>

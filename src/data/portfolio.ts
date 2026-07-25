@@ -1,4 +1,8 @@
-export const HERO_CONTENT = "AWS, Azure, and Google Cloud certified Cloud/DevOps Engineer with hands-on experience across AWS, Azure, GCP, DigitalOcean, VPS, cPanel, Docker, Kubernetes, Terraform, CI/CD automation, monitoring, and cloud security. I help teams ship faster with scalable, secure, and cost-aware infrastructure.";
+import { PROJECTS } from './projects';
+
+export { PROJECTS } from './projects';
+
+export const HERO_CONTENT = "DevOps consultant and cloud engineer with 4+ years of hands-on experience across AWS, Azure, GCP, DigitalOcean, VPS, cPanel, Docker, Kubernetes, Terraform, CI/CD automation, monitoring, and cloud security. I help teams build scalable, secure, and cost-aware delivery infrastructure.";
 
 export const ABOUT_TEXT = "I automate, configure, and optimize cloud-based infrastructure across AWS, Azure, and Google Cloud Platform. My work spans Terraform, CloudFormation, Azure ARM templates, Docker, Kubernetes, ECS, EKS, GKE, AKS, Jenkins, GitHub Actions, Azure DevOps, GitLab CI/CD, CloudWatch, Azure Monitor, Prometheus, and ELK Stack. I focus on reliable deployments, secure cloud access, cost optimization, and practical automation that reduces manual work for engineering teams.";
 
@@ -227,16 +231,34 @@ export const SKILLS = [
   level: 90,
 },
 
- // Databases
+  // Databases
+  {
+    name: "AWS RDS",
+    icon: "/images/skills/aws-rds.svg",
+    category: "database",
+    level: 85,
+  },
+  {
+    name: "PostgreSQL",
+    icon: "/images/skills/postgresql.svg",
+    category: "database",
+    level: 85,
+  },
+  {
+    name: "Microsoft SQL Server",
+    icon: "/images/skills/microsoft-sql-server.svg",
+    category: "database",
+    level: 80,
+  },
   {
     name: "MongoDB",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+    icon: "/images/skills/mongodb.svg",
     category: "database",
     level: 90,
   },
   {
     name: "MySQL",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+    icon: "/images/skills/mysql.svg",
     category: "database",
     level: 90,
   },
@@ -249,8 +271,10 @@ export const CERTIFICATIONS = [
     credentialId: '22225d1ce3244b438a4e70134b83b220',
     issued: 'October 30, 2024',
     expires: 'October 30, 2027',
+    status: 'Active',
     verifyUrl: 'https://aws.amazon.com/verification',
     image: '/certificates/aws-solutions-architect.png',
+    thumbnail: '/certificates/aws-solutions-architect-thumb.webp',
     skills: ['AWS', 'High Availability', 'Cost Optimization', 'Security'],
   },
   {
@@ -259,8 +283,10 @@ export const CERTIFICATIONS = [
     credentialId: '4B1617C1B7F90AC9',
     issued: 'September 28, 2023',
     expires: 'September 29, 2024',
+    status: 'Expired',
     verifyUrl: '#',
     image: '/certificates/azure-administrator.png',
+    thumbnail: '/certificates/azure-administrator-thumb.webp',
     skills: ['Azure', 'Compute', 'Networking', 'Security'],
   },
   {
@@ -269,8 +295,10 @@ export const CERTIFICATIONS = [
     credentialId: 'F58098BFBF2D251E',
     issued: 'September 28, 2023',
     expires: 'September 29, 2024',
+    status: 'Expired',
     verifyUrl: '#',
     image: '/certificates/azure-devops-engineer.png',
+    thumbnail: '/certificates/azure-devops-engineer-thumb.webp',
     skills: ['Azure DevOps', 'CI/CD', 'Release Strategy', 'IaC'],
   },
   {
@@ -279,8 +307,10 @@ export const CERTIFICATIONS = [
     credentialId: '13616d2cb392471ea5255ad033bb964f',
     issued: 'June 22, 2024',
     expires: 'June 22, 2026',
+    status: 'Expired',
     verifyUrl: '#',
     image: '/certificates/google-cloud-architect.png',
+    thumbnail: '/certificates/google-cloud-architect-thumb.webp',
     skills: ['GCP', 'Cloud Architecture', 'Reliability', 'Security'],
   },
   {
@@ -289,8 +319,10 @@ export const CERTIFICATIONS = [
     credentialId: 'FMZJb2JJ',
     issued: 'September 19, 2024',
     expires: 'September 19, 2027',
+    status: 'Active',
     verifyUrl: 'https://www.credly.com/go/FMZJb2JJ',
     image: '/certificates/github-foundations.png',
+    thumbnail: '/certificates/github-foundations-thumb.webp',
     skills: ['GitHub', 'Repositories', 'Actions', 'Collaboration'],
   },
   {
@@ -299,8 +331,10 @@ export const CERTIFICATIONS = [
     credentialId: 'b90878abdc3ace0d7cee3840f7c0d990ef1a80bd',
     issued: 'August 05, 2024',
     expires: 'No expiration',
+    status: 'Completed',
     verifyUrl: '#',
     image: '/certificates/devsecops-foundations.png',
+    thumbnail: '/certificates/devsecops-foundations-thumb.webp',
     skills: ['DevOps', 'DevSecOps', 'Security', 'Risk Reduction'],
   },
 ];
@@ -396,7 +430,8 @@ export const FIVERR_PROFILE = {
   rating: '5.0',
   reviews: '14',
   completedOrders: '51',
-  earningsToDate: '$2,469.60',
+  sellerLevel: 'Level 2',
+  lastVerified: 'July 2026',
   gigs: [
     'Set up AWS, Azure, or GCP cloud infrastructure with Terraform',
     'Deploy and manage Kubernetes clusters on AWS EKS, Azure AKS, or GCP GKE',
@@ -412,97 +447,6 @@ export const FIVERR_PROFILE = {
     'Azure CI/CD Pipeline Setup',
   ],
 };
-
-export const PROJECTS = [
-  // {
-  //   title: 'Multi-Cloud Infrastructure Automation',
-  //   image: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-  //   description: 'Automated cloud infrastructure provisioning across AWS, Azure, and GCP using Terraform, CloudFormation, and Azure DevOps workflows. Improved deployment speed by 40% and reduced manual infrastructure work.',
-  //   technologies: ['AWS', 'Azure', 'GCP', 'Terraform', 'CloudFormation', 'Azure DevOps', 'Jenkins'],
-  //   category: 'devops',
-  //   githubLink: '',
-  //   websiteLink: '',
-  //   role: 'Infrastructure automation and cloud delivery',
-  //   outcome: 'Improved deployment speed by 40% and reduced manual infrastructure work.',
-  //   screenshots: [
-  //     'https://images.unsplash.com/photo-1667372393119-3d4c48d07fc9?auto=format&fit=crop&w=1200&q=80',
-  //     'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80',
-  //   ],
-  //   steps: [
-  //     'Audit current infrastructure, environments, manual release process, and pain points.',
-  //     'Design reusable Terraform modules and environment-specific variables.',
-  //     'Connect Jenkins or Azure DevOps pipelines with plan, approval, and apply stages.',
-  //     'Add remote state, secret handling, IAM boundaries, and rollback strategy.',
-  //     'Validate deployment speed, drift detection, and cost/security posture.',
-  //   ],
-  // },
-  // {
-  //   title: 'Kubernetes Microservices Deployments',
-  //   image: 'https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-  //   description: 'Implemented Docker and Kubernetes deployments across AKS, GKE, EKS, and ECS for containerized microservices, improving scalability, release reliability, and operational consistency.',
-  //   technologies: ['Docker', 'Kubernetes', 'AKS', 'GKE', 'EKS', 'ECS', 'Azure Container Registry'],
-  //   category: 'devops',
-  //   githubLink: '',
-  //   websiteLink: '',
-  //   role: 'Container platform deployment and release reliability',
-  //   outcome: 'Improved scalability and operational consistency across managed Kubernetes platforms.',
-  //   screenshots: [
-  //     'https://images.unsplash.com/photo-1667372335937-d03be6fb699e?auto=format&fit=crop&w=1200&q=80',
-  //     'https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&w=1200&q=80',
-  //   ],
-  //   steps: [
-  //     'Containerize services with repeatable Dockerfiles and registry tagging.',
-  //     'Create Kubernetes manifests for deployments, services, config maps, and secrets.',
-  //     'Deploy workloads to AKS, GKE, EKS, or ECS based on client platform.',
-  //     'Add health probes, resource limits, rolling updates, and autoscaling rules.',
-  //     'Monitor pods, logs, service latency, and failure patterns after release.',
-  //   ],
-  // },
-  // {
-  //   title: 'CI/CD Pipeline Automation',
-  //   image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-  //   description: 'Built and maintained CI/CD pipelines with Jenkins, GitHub Actions, Azure DevOps, GitLab, AWS CodeDeploy, and Bitbucket, reducing release time by up to 30% and minimizing manual deployment steps.',
-  //   technologies: ['Jenkins', 'GitHub Actions', 'Azure DevOps', 'GitLab CI', 'AWS CodeDeploy', 'Bitbucket'],
-  //   category: 'devops',
-  //   githubLink: '',
-  //   websiteLink: '',
-  //   role: 'Release automation and pipeline engineering',
-  //   outcome: 'Reduced deployment time by up to 30% and minimized manual release intervention.',
-  //   screenshots: [
-  //     'https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1200&q=80',
-  //     'https://images.unsplash.com/photo-1556075798-4825dfaaf498?auto=format&fit=crop&w=1200&q=80',
-  //   ],
-  //   steps: [
-  //     'Map build, test, scan, artifact, approval, and deployment stages.',
-  //     'Implement Jenkins, GitHub Actions, Azure DevOps, GitLab CI, or Bitbucket pipelines.',
-  //     'Add branch strategy, environment variables, secrets, and rollback paths.',
-  //     'Publish artifacts to registry or repository managers such as Nexus.',
-  //     'Add deployment notifications, logs, and post-release checks.',
-  //   ],
-  // },
-  // {
-  //   title: 'Cloud Security, Monitoring & Reliability',
-  //   image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
-  //   description: 'Improved infrastructure visibility and security using CloudWatch, Azure Monitor, IAM, KMS, SSL/TLS certificates, security groups, firewalls, and alerting workflows across production cloud environments.',
-  //   technologies: ['CloudWatch', 'Azure Monitor', 'IAM', 'KMS', 'SSL/TLS', 'Security Groups', 'Firewall'],
-  //   category: 'devops',
-  //   githubLink: '',
-  //   websiteLink: '',
-  //   role: 'Cloud reliability, observability, and security hardening',
-  //   outcome: 'Improved visibility, incident response, and access control across cloud environments.',
-  //   screenshots: [
-  //     'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-  //     'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80',
-  //   ],
-  //   steps: [
-  //     'Review IAM, KMS, SSL/TLS, network rules, firewalls, and security group policies.',
-  //     'Configure CloudWatch, Azure Monitor, Prometheus, Grafana, or ELK dashboards.',
-  //     'Define useful alerts for service health, latency, CPU, memory, storage, and failures.',
-  //     'Document incident response, troubleshooting, and escalation paths.',
-  //     'Tune alerts and dashboards to reduce noise and improve operational clarity.',
-  //   ],
-  // },
-];
 
 export const CONTACT = {
   address: 'Lahore, Punjab, Pakistan',
@@ -528,5 +472,4 @@ export const SKILLS_BY_CATEGORY = {
 export const PROJECTS_BY_CATEGORY = {
   all: PROJECTS,
   devops: PROJECTS.filter(project => project.category === 'devops'),
-  fullstack: PROJECTS.filter(project => project.category === 'fullstack'),
 };

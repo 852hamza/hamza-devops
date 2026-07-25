@@ -1,18 +1,10 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { 
-  BookOpen, 
   TrendingUp, 
-  Users, 
-  Clock, 
   Eye, 
   Heart, 
   MessageCircle, 
-  Zap, 
-  Target, 
-  Award,
-  ChevronRight,
-  Filter,
   Grid3X3,
   List,
   Star
@@ -32,12 +24,6 @@ const statusColors = {
   completed: 'bg-green-500/20 text-green-400',
   inProgress: 'bg-blue-500/20 text-blue-400',
   planning: 'bg-gray-500/20 text-gray-400',
-};
-
-const difficultyColors = {
-  Beginner: 'bg-green-500/20 text-green-400',
-  Intermediate: 'bg-yellow-500/20 text-yellow-400',
-  Advanced: 'bg-red-500/20 text-red-400',
 };
 
 // Animated Background Component
@@ -130,7 +116,6 @@ interface StatsCardProps {
   value: string | number;
   change?: string;
   icon?: React.ReactNode;
-  color?: keyof typeof statusColors;
   trend?: 'up' | 'down' | 'neutral';
   loading?: boolean;
 }
@@ -140,7 +125,6 @@ export const StatsCard: React.FC<StatsCardProps> = ({
   value,
   change,
   icon,
-  color = 'completed',
   trend = 'neutral',
   loading = false
 }) => {
@@ -444,11 +428,4 @@ export const EngagementMetrics: React.FC<EngagementMetricsProps> = ({
       )}
     </div>
   );
-};
-
-// Export all components and utilities
-export {
-  categoryColors,
-  statusColors,
-  difficultyColors
 };
